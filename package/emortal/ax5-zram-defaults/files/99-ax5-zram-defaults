@@ -1,0 +1,19 @@
+#!/bin/sh
+
+if ! uci -q get system.@system[0].zram_size_mb >/dev/null; then
+	uci -q set system.@system[0].zram_size_mb='64'
+fi
+
+if ! uci -q get system.@system[0].zram_comp_algo >/dev/null; then
+	uci -q set system.@system[0].zram_comp_algo='lzo'
+fi
+
+if ! uci -q get system.@system[0].zram_priority >/dev/null; then
+	uci -q set system.@system[0].zram_priority='100'
+fi
+
+uci commit system
+
+[ -x /etc/init.d/zram ] && /etc/init.d/zram enable >/dev/null 2>&1
+
+exit 0
